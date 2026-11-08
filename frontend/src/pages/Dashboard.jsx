@@ -53,10 +53,10 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
   const handleCheckIn = async (mood) => {
     setSelectedMood(mood);
     const responses = {
-      super: "Love that. Glad today's been a good one. ✨",
-      happy: "Nice — thanks for letting me know. 😊",
-      meh: "Some days are just like that. Thanks for checking in. 💙",
-      stressed: "That sounds heavy. Glad you told me. 🤗",
+      super: "Love that. Glad today's been a good one.",
+      happy: "Nice — thanks for letting me know.",
+      meh: "Some days are just like that. Thanks for checking in.",
+      stressed: "That sounds heavy. Glad you told me.",
     };
     setCheckInMessage(responses[mood]);
     try {
@@ -68,8 +68,8 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
   };
 
   const textClass = darkMode ? 'text-white' : 'text-slate-950';
-  const cardClass = `p-10 rounded-[3rem] border-2 transition-all ${
-    darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl shadow-slate-200/50'
+  const cardClass = `p-10 rounded-2xl border-2 transition-colors ${
+    darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-sm'
   }`;
 
   // ---- Group analyses into ordered sessions, then into blocks of 3 ----
@@ -142,8 +142,8 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
   return (
     <div className={`p-8 min-h-screen transition-colors duration-500 ${darkMode ? 'bg-slate-950' : 'bg-slate-50'}`}>
 
-      <h1 className={`text-4xl font-black mb-2 flex items-center gap-3 ${textClass}`}>
-        Analytics 📈
+      <h1 className={`text-4xl font-semibold mb-2 flex items-center gap-3 ${textClass}`}>
+        Analytics
       </h1>
       <p className="text-slate-500 font-medium mb-10">
         A quiet look at how things have been going.
@@ -151,20 +151,20 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
 
       {/* ---- ALWAYS VISIBLE ---- */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-        <div className={`p-6 rounded-3xl border-2 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl shadow-slate-200/50'}`}>
+        <div className={`p-6 rounded-2xl border-2 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
           <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mb-4">
             <MessageSquare size={20} className="text-indigo-600" />
           </div>
-          <p className="text-slate-500 dark:text-slate-400 font-bold text-sm mb-1">Total Sessions</p>
-          <h4 className={`text-3xl font-black ${textClass}`}>{order.length}</h4>
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm mb-1">Total Sessions</p>
+          <h4 className={`text-3xl font-semibold ${textClass}`}>{order.length}</h4>
         </div>
 
-        <div className={`p-6 rounded-3xl border-2 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl shadow-slate-200/50'}`}>
+        <div className={`p-6 rounded-2xl border-2 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center mb-4">
             <Heart size={20} className="text-emerald-500" />
           </div>
-          <p className="text-slate-500 dark:text-slate-400 font-bold text-sm mb-1">Check-ins</p>
-          <h4 className={`text-3xl font-black ${textClass}`}>
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-sm mb-1">Check-ins</p>
+          <h4 className={`text-3xl font-semibold ${textClass}`}>
             {analyses.filter((a) => (a.signals || []).includes('self check-in')).length}
           </h4>
         </div>
@@ -173,15 +173,15 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
       {/* ---- LOCKED STATE ---- */}
       {!unlocked && (
         <div className={`${cardClass} mb-8 text-center`}>
-          <div className="w-16 h-16 rounded-3xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mx-auto mb-6">
+          <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mx-auto mb-6">
             <Lock size={26} className="text-indigo-500" />
           </div>
-          <h3 className={`text-2xl font-black mb-3 ${textClass}`}>Building your picture</h3>
+          <h3 className={`text-2xl font-semibold mb-3 ${textClass}`}>Building your picture</h3>
           <p className="text-slate-500 font-medium max-w-md mx-auto mb-6">
             We take our time here. After a few conversations there's enough to show you
             something meaningful — until then, it wouldn't really mean much.
           </p>
-          <p className="font-black text-indigo-500 text-lg">
+          <p className="font-semibold text-indigo-500 text-lg">
             Session {order.length} of {BLOCK}
           </p>
           <div className="w-full max-w-xs mx-auto h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4">
@@ -200,7 +200,7 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
 
           <div className={`lg:col-span-2 ${cardClass}`}>
-            <h3 className={`text-2xl font-black mb-2 ${textClass}`}>How things have felt 🌊</h3>
+            <h3 className={`text-2xl font-semibold mb-2 ${textClass}`}>How things have felt</h3>
             <p className="text-slate-500 text-sm font-medium mb-8">
               How things moved across each conversation — next update at session {nextAt}.
             </p>
@@ -230,7 +230,7 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
                     tickLine={false}
                     domain={[1.6, 4.4]}
                     ticks={[2, 3, 4]}
-                    tickFormatter={(v) => ['Heavy 😔', 'Steady 😐', 'Bright 😊'][v - 2]}
+                    tickFormatter={(v) => ['Heavy', 'Steady', 'Bright'][v - 2]}
                     tick={{ fill: '#64748b', fontSize: 11, fontWeight: 'bold' }}
                   />
                   <Tooltip
@@ -249,7 +249,7 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
           </div>
 
           <div className={cardClass}>
-            <h3 className={`text-2xl font-black mb-2 ${textClass}`}>What's come up</h3>
+            <h3 className={`text-2xl font-semibold mb-2 ${textClass}`}>What's come up</h3>
             <p className="text-slate-500 text-sm font-medium mb-8">
               Things you've mentioned more than once.
             </p>
@@ -263,7 +263,7 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.08 }}
-                    className="px-5 py-3 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 font-bold"
+                    className="px-5 py-3 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 font-medium"
                   >
                     {t}
                   </motion.span>
@@ -275,9 +275,9 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
               <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2 mb-2">
                   <Sparkles size={16} className="text-emerald-500" />
-                  <span className="text-slate-500 font-bold text-sm">Your steadiest stretch</span>
+                  <span className="text-slate-500 font-medium text-sm">Your steadiest stretch</span>
                 </div>
-                <p className={`font-black text-lg ${textClass}`}>{steadiest.label}</p>
+                <p className={`font-semibold text-lg ${textClass}`}>{steadiest.label}</p>
               </div>
             )}
           </div>
@@ -288,14 +288,14 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
       {(isAdmin || completedBlocks >= 2) && (
         <div className={`${cardClass} mb-8 flex items-center justify-between gap-6 flex-wrap`}>
           <div>
-            <h3 className={`text-2xl font-black mb-2 ${textClass}`}>Taking this further?</h3>
+            <h3 className={`text-2xl font-semibold mb-2 ${textClass}`}>Taking this further?</h3>
             <p className="text-slate-500 font-medium max-w-lg">
               If you ever want to talk to someone, you can take a summary of what's come up
               with you. It's yours — read it first, and share it only if you want to.
             </p>
           </div>
           <button onClick={() => navigate('/report')}
-            className="flex items-center gap-2 px-6 py-4 rounded-2xl bg-indigo-600 text-white font-bold hover:bg-indigo-500 transition shrink-0">
+            className="flex items-center gap-2 px-6 py-4 rounded-2xl bg-indigo-600 text-white font-medium hover:bg-indigo-500 transition shrink-0">
             <FileText size={18}/> Prepare a summary
           </button>
         </div>
@@ -303,7 +303,7 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
 
       {/* ---- CHECK-IN (always) ---- */}
       <div className={cardClass}>
-        <h3 className={`text-2xl font-black mb-2 ${textClass}`}>How are you right now?</h3>
+        <h3 className={`text-2xl font-semibold mb-2 ${textClass}`}>How are you right now?</h3>
         <p className="text-slate-500 text-sm font-medium mb-8">
           Whenever you feel like it — it all counts.
         </p>
@@ -313,7 +313,7 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
             <motion.div
               key={selectedMood}
               initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className={`mb-8 p-6 rounded-[2rem] border-2 font-bold text-lg text-center ${
+              className={`mb-8 p-6 rounded-2xl border-2 font-medium text-lg text-center ${
                 selectedMood === 'super' || selectedMood === 'happy'
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                   : 'bg-indigo-50 border-indigo-200 text-indigo-700'
@@ -328,16 +328,16 @@ export default function Dashboard({ darkMode, sessionId, isAdmin }) {
           {['super', 'happy', 'meh', 'stressed'].map((mood) => (
             <button
               key={mood} onClick={() => handleCheckIn(mood)}
-              className={`p-8 border-2 rounded-[2rem] transition-all font-black text-xl hover:scale-105 active:scale-95 ${
+              className={`p-8 border-2 rounded-2xl transition-colors font-semibold text-xl active:scale-95 ${
                 selectedMood === mood
                   ? 'bg-indigo-600 text-white border-transparent'
                   : 'bg-white border-slate-100 text-slate-600 hover:border-indigo-400'
               }`}
             >
-              {mood === 'super' && 'Great 🤩'}
-              {mood === 'happy' && 'Good 😊'}
-              {mood === 'meh' && 'Okay 😐'}
-              {mood === 'stressed' && 'Rough 😫'}
+              {mood === 'super' && 'Great'}
+              {mood === 'happy' && 'Good'}
+              {mood === 'meh' && 'Okay'}
+              {mood === 'stressed' && 'Rough'}
             </button>
           ))}
         </div>

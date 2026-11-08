@@ -110,7 +110,7 @@ const [testUser, setTestUser] = useState(null);
 />
       )}
       
-      <main className={`flex-1 transition-all duration-300 ${isAuthenticated && isSidebarOpen ? 'ml-64' : isAuthenticated ? 'ml-20' : 'ml-0'}`}>
+      <main className={`flex-1 transition-colors duration-300 ${isAuthenticated && isSidebarOpen ? 'ml-64' : isAuthenticated ? 'ml-20' : 'ml-0'}`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}

@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* Unslop (unslop by @heydamir, CC BY 4.0): calm, patient, a little warm.
+   Indigo is remapped to one sage accent, slate to a warm neutral ramp. */
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-indigo-50: #f3f6f2;  --color-indigo-100: #e4ebe2; --color-indigo-200: #c9d6c5;
+  --color-indigo-300: #a8bca2; --color-indigo-400: #86a07f; --color-indigo-500: #6a8663;
+  --color-indigo-600: #546d4e; --color-indigo-700: #445840; --color-indigo-800: #384836;
+  --color-indigo-900: #2f3c2e; --color-indigo-950: #182018;
+  --color-violet-400: #86a07f; --color-violet-500: #6a8663; --color-violet-600: #546d4e;
+  --color-purple-400: #86a07f; --color-purple-500: #6a8663; --color-purple-600: #546d4e;
+  --color-slate-50: #f8f7f5;  --color-slate-100: #f1efeb; --color-slate-200: #e4e1db;
+  --color-slate-300: #cfcac2; --color-slate-400: #9c968c; --color-slate-500: #77716a;
+  --color-slate-600: #5b5650; --color-slate-700: #45413c; --color-slate-800: #2d2a26;
+  --color-slate-900: #1e1c19; --color-slate-950: #141311;
+}
+
 @layer base {
   :root {
     transition: background-color 0.5s ease, color 0.5s ease;

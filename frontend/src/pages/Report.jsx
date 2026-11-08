@@ -58,7 +58,7 @@ export default function Report({ darkMode, sessionId }) {
             ? `A summary needs at least ${data.need} completed conversations to be worth anything — you're at ${data.have}.`
             : "There isn't enough here yet to put together a summary."}
         </p>
-        <button onClick={() => navigate('/dashboard')} className="px-5 py-3 rounded-2xl bg-indigo-600 text-white font-bold">
+        <button onClick={() => navigate('/dashboard')} className="px-5 py-3 rounded-2xl bg-indigo-600 text-white font-medium">
           Back to Analytics
         </button>
       </div>
@@ -75,11 +75,11 @@ export default function Report({ darkMode, sessionId }) {
       {/* screen-only controls */}
       <div className="max-w-3xl mx-auto mb-6 flex items-center justify-between print:hidden">
         <button onClick={() => navigate('/dashboard')}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-200">
+          className="flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-200">
           <ArrowLeft size={16}/> Back
         </button>
         <button onClick={() => window.print()}
-          className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 text-white font-bold hover:bg-indigo-500">
+          className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 text-white font-medium hover:bg-indigo-500">
           <Printer size={18}/> Save as PDF
         </button>
       </div>
@@ -92,11 +92,11 @@ export default function Report({ darkMode, sessionId }) {
       </div>
 
       {/* the printable sheet */}
-      <div className="max-w-3xl mx-auto bg-white text-slate-900 p-12 print:p-8 rounded-3xl print:rounded-none shadow-xl print:shadow-none">
+      <div className="max-w-3xl mx-auto bg-white text-slate-900 p-12 print:p-8 rounded-2xl print:rounded-none shadow-sm print:shadow-none">
 
         <div className="flex items-start justify-between border-b-2 border-slate-200 pb-6 mb-8">
           <div>
-            <h1 className="text-3xl font-black mb-1">Conversation Summary</h1>
+            <h1 className="text-3xl font-semibold mb-1">Conversation Summary</h1>
             <p className="text-slate-500 font-medium text-sm">
               {fmt(data.first) === fmt(data.last)
                 ? fmt(data.last)
@@ -120,14 +120,14 @@ export default function Report({ darkMode, sessionId }) {
         </div>
 
         <section className="mb-8">
-          <h2 className="text-lg font-black mb-4 uppercase tracking-wide text-slate-500">What came up</h2>
+          <h2 className="text-lg font-semibold mb-4 text-slate-500">What came up</h2>
           {data.themes.length === 0 ? (
             <p className="text-slate-500">Nothing recurring stood out.</p>
           ) : (
             <div className="space-y-3">
               {data.themes.map((t) => (
                 <div key={t.key} className="flex items-center gap-4">
-                  <div className="w-52 font-bold">{LABELS[t.key] || t.key}</div>
+                  <div className="w-52 font-medium">{LABELS[t.key] || t.key}</div>
                   <div className="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div className="h-full bg-indigo-500 rounded-full"
                          style={{ width: `${Math.round((t.sessions / data.total_sessions) * 100)}%` }} />
@@ -142,7 +142,7 @@ export default function Report({ darkMode, sessionId }) {
         </section>
 
         <section className="mb-8">
-          <h2 className="text-lg font-black mb-3 uppercase tracking-wide text-slate-500">Direction</h2>
+          <h2 className="text-lg font-semibold mb-3 text-slate-500">Direction</h2>
           <p className="text-slate-800 leading-relaxed">
             Comparing the earliest conversations with the most recent ones, {data.direction}.
           </p>
@@ -150,10 +150,10 @@ export default function Report({ darkMode, sessionId }) {
 
         {data.quotes?.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-lg font-black mb-4 uppercase tracking-wide text-slate-500">In their own words</h2>
+            <h2 className="text-lg font-semibold mb-4 text-slate-500">In their own words</h2>
             <div className="space-y-3">
               {data.quotes.map((q, i) => (
-                <p key={i} className="pl-5 border-l-4 border-indigo-200 text-slate-700 italic">"{q}"</p>
+                <p key={i} className="pl-5 border-l-4 border-indigo-200 text-slate-700">"{q}"</p>
               ))}
             </div>
           </section>
@@ -161,11 +161,11 @@ export default function Report({ darkMode, sessionId }) {
 
         {data.session_notes?.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-lg font-black mb-4 uppercase tracking-wide text-slate-500">Recent conversations</h2>
+            <h2 className="text-lg font-semibold mb-4 text-slate-500">Recent conversations</h2>
             <div className="space-y-2">
               {data.session_notes.filter((s) => s.summary).map((s, i) => (
                 <p key={i} className="text-slate-700 text-sm">
-                  <span className="text-slate-400 font-bold mr-2">{fmt(s.ts)}</span>{s.summary}
+                  <span className="text-slate-400 font-medium mr-2">{fmt(s.ts)}</span>{s.summary}
                 </p>
               ))}
             </div>
@@ -174,7 +174,7 @@ export default function Report({ darkMode, sessionId }) {
 
         {neverList.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-lg font-black mb-3 uppercase tracking-wide text-slate-500">Not discussed</h2>
+            <h2 className="text-lg font-semibold mb-3 text-slate-500">Not discussed</h2>
             <p className="text-slate-500 text-sm mb-3">
               These never came up in conversation. That does not mean they are absent — only that
               they were never mentioned, so nothing is known either way.

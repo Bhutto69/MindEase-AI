@@ -86,7 +86,7 @@ export default function Login({ onLogin }) {
       <button
         type="button"
         onClick={() => setIsDark(!isDark)}
-        className={`fixed top-10 right-10 p-4 rounded-2xl shadow-xl z-50 transition-all ${isDark ? 'bg-slate-800 text-yellow-400 border border-slate-700' : 'bg-white text-slate-800 border border-slate-200'}`}
+        className={`fixed top-10 right-10 p-4 rounded-2xl shadow-sm z-50 transition-colors ${isDark ? 'bg-slate-800 text-yellow-400 border border-slate-700' : 'bg-white text-slate-800 border border-slate-200'}`}
       >
         {isDark ? <Sun size={24} /> : <Moon size={24} />}
       </button>
@@ -94,15 +94,15 @@ export default function Login({ onLogin }) {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className={`max-w-md w-full rounded-[2.5rem] p-10 border-2 transition-all ${
-          isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-2xl shadow-slate-200'
+        className={`max-w-md w-full rounded-2xl p-10 border-2 transition-colors ${
+          isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
         }`}
       >
         <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-indigo-600 rounded-[2rem] flex items-center justify-center text-white mx-auto mb-4 shadow-xl shadow-indigo-500/20">
+          <div className="w-20 h-20 bg-indigo-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-sm">
             <Fingerprint size={40} />
           </div>
-          <h1 className={`text-3xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <h1 className={`text-3xl font-semibold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
             MindEase <span className="text-indigo-600">AI</span>
           </h1>
           <p className={`text-sm mt-2 font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
@@ -112,11 +112,11 @@ export default function Login({ onLogin }) {
 
         <div className={`flex p-1 rounded-2xl mb-8 ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}>
           <button type="button" onClick={() => setIsNewUser(true)}
-            className={`flex-1 py-2 rounded-xl text-sm font-bold transition-all ${isNewUser ? (isDark ? 'bg-slate-700 text-indigo-400 shadow-inner' : 'bg-white text-indigo-600 shadow-sm') : 'text-slate-500'}`}>
+            className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${isNewUser ? (isDark ? 'bg-slate-700 text-indigo-400 shadow-inner' : 'bg-white text-indigo-600 shadow-sm') : 'text-slate-500'}`}>
             New Identity
           </button>
           <button type="button" onClick={() => setIsNewUser(false)}
-            className={`flex-1 py-2 rounded-xl text-sm font-bold transition-all ${!isNewUser ? (isDark ? 'bg-slate-700 text-indigo-400 shadow-inner' : 'bg-white text-indigo-600 shadow-sm') : 'text-slate-500'}`}>
+            className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${!isNewUser ? (isDark ? 'bg-slate-700 text-indigo-400 shadow-inner' : 'bg-white text-indigo-600 shadow-sm') : 'text-slate-500'}`}>
             Returning User
           </button>
         </div>
@@ -124,7 +124,7 @@ export default function Login({ onLogin }) {
         <div className="space-y-5">
           {/* Session ID */}
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">
+            <label className="block text-xs font-medium text-slate-400 mb-2 ml-1">
               {isNewUser ? "Your New Session ID" : "Enter Your Session ID"}
             </label>
             <div className="relative flex items-center">
@@ -134,7 +134,7 @@ export default function Login({ onLogin }) {
                 onChange={(e) => setEnteredId(e.target.value)}
                 readOnly={isNewUser}
                 placeholder={!isNewUser ? "e.g., ME-1234-ABCD" : ""}
-                className={`w-full p-4 rounded-2xl font-mono font-bold outline-none border-2 transition-all ${
+                className={`w-full p-4 rounded-2xl font-mono font-medium outline-none border-2 transition-colors ${
                   isNewUser
                     ? (isDark ? 'bg-slate-800 border-slate-700 text-indigo-400 shadow-inner' : 'bg-slate-50 border-slate-200 text-indigo-600')
                     : (isDark ? 'bg-slate-950 border-slate-700 text-white placeholder-slate-600' : 'bg-white border-slate-400 text-slate-900 placeholder-slate-300 focus:ring-4 focus:ring-indigo-100')
@@ -149,7 +149,7 @@ export default function Login({ onLogin }) {
             </div>
             {isNewUser && (
               <p className="text-[11px] text-slate-400 mt-2 ml-1 font-medium">
-                💡 Save this ID — you'll need it (with your password) to log back in.
+                Save this ID — you'll need it (with your password) to log back in.
               </p>
             )}
           </div>
@@ -157,7 +157,7 @@ export default function Login({ onLogin }) {
           {/* Password — hidden while resetting */}
           {!forgot && (
           <div>
-            <label className={`block text-xs font-bold uppercase tracking-widest mb-2 ml-1 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Personal Password</label>
+            <label className={`block text-xs font-medium mb-2 ml-1 ${isDark ? 'text-slate-300' : 'text-slate-900'}`}>Personal Password</label>
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
               <input
@@ -166,7 +166,7 @@ export default function Login({ onLogin }) {
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') handleSubmit(); }}
                 placeholder="••••••••"
-                className={`w-full p-4 pl-12 rounded-2xl outline-none border-2 transition-all ${
+                className={`w-full p-4 pl-12 rounded-2xl outline-none border-2 transition-colors ${
                   isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-400 text-slate-900 shadow-sm'
                 }`}
               />
@@ -177,20 +177,20 @@ export default function Login({ onLogin }) {
           {/* Forgot password — returning users */}
           {!isNewUser && !forgot && (
             <button type="button" onClick={loadQuestion}
-              className="text-xs font-bold text-indigo-500 hover:text-indigo-600 ml-1">
+              className="text-xs font-medium text-indigo-500 hover:text-indigo-600 ml-1">
               Forgot my password?
             </button>
           )}
           {!isNewUser && forgot && (
             <div className={`p-4 rounded-2xl border-2 space-y-3 ${isDark ? 'border-slate-700 bg-slate-950' : 'border-slate-200 bg-slate-50'}`}>
-              <p className="text-sm font-bold">{fgQuestion}</p>
+              <p className="text-sm font-medium">{fgQuestion}</p>
               <input type="text" value={fgAnswer} onChange={(e) => setFgAnswer(e.target.value)} placeholder="Your answer"
                 className={`w-full p-3 rounded-xl outline-none border-2 text-sm ${isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`} />
               <input type="password" value={fgNewPw} onChange={(e) => setFgNewPw(e.target.value)} placeholder="New password"
                 className={`w-full p-3 rounded-xl outline-none border-2 text-sm ${isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`} />
               <div className="flex gap-2">
-                <button type="button" onClick={doReset} className="flex-1 py-2 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700">Reset Password</button>
-                <button type="button" onClick={() => setForgot(false)} className="px-4 py-2 rounded-xl font-bold text-sm text-slate-500 hover:bg-slate-100">Cancel</button>
+                <button type="button" onClick={doReset} className="flex-1 py-2 bg-indigo-600 text-white rounded-xl font-medium text-sm hover:bg-indigo-700">Reset Password</button>
+                <button type="button" onClick={() => setForgot(false)} className="px-4 py-2 rounded-xl font-medium text-sm text-slate-500 hover:bg-slate-100">Cancel</button>
               </div>
             </div>
           )}
@@ -209,16 +209,16 @@ export default function Login({ onLogin }) {
             whileTap={{ scale: 0.98 }}
             onClick={handleSubmit}
             disabled={busy}
-            className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-100 hover:bg-indigo-700 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+            className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-medium shadow-sm hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <ShieldCheck size={20} />
-            {busy ? 'Please wait...' : (isNewUser ? "Create My Space ✨" : "Access My Space 🔑")}
+            {busy ? 'Please wait...' : (isNewUser ? "Create My Space" : "Access My Space")}
           </motion.button>
           )}
         </div>
 
-        <p className="mt-8 text-[10px] text-center text-slate-400 uppercase tracking-widest font-bold leading-relaxed">
-          MindEase AI: Anonymous & Private 🔒<br/>
+        <p className="mt-8 text-[10px] text-center text-slate-400 font-medium leading-relaxed">
+          MindEase AI: Anonymous & Private<br/>
           Not a replacement for professional care
         </p>
       </motion.div>

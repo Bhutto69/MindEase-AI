@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Square, Mic, Image, Paperclip, Sparkles, MoreVertical, AlertCircle } from 'lucide-react';
 import { sendMessage, streamMessage, getHistory, getSessions, getSessionMessages, getReflection, cancelMessage } from '../services/api';
 
-// Show the AI's **bold** and *italic* markdown as styled text instead of raw asterisks.
+// Show the AI's **bold** and ** markdown as styled text instead of raw asterisks.
 function renderInline(text) {
   return text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map((part, i) => {
     if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
@@ -15,15 +15,15 @@ function renderInline(text) {
 const WELCOME_FIRST_TIME = {
   id: 1,
   role: 'assistant',
-  content: "Hello! I'm here to listen. Would you like to share what's on your mind? 😊",
-  subtext: "Everything you share here stays private and anonymous. 🌈",
+  content: "Hi, I'm here to listen. Would you like to share what's on your mind?",
+  subtext: "Everything you share here stays private and anonymous.",
   isWelcome: true,
 };
 
 const WELCOME_RETURNING = {
   id: 1,
   role: 'assistant',
-  content: "Hey! What's on your mind today? 💙",
+  content: "Hey. What's on your mind today?",
   isWelcome: true,
 };
 
@@ -150,7 +150,7 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
         } else if (evt.type === 'done') {
           if (evt.data.crisis) setShowCrisisBanner(true);
           const note = (isAdmin && evt.data.sources?.length)
-            ? `📚 Sources: ${[...new Set(evt.data.sources.map((s) => s.source?.split(/[\\/]/).pop()).filter(Boolean))].join(', ')}`
+            ? ` Sources: ${[...new Set(evt.data.sources.map((s) => s.source?.split(/[\\/]/).pop()).filter(Boolean))].join(', ')}`
             : null;
           setMessages((prev) => prev.map((m) =>
             m.id === replyId ? { ...m, content: evt.data.reply, subtext: note } : m));
@@ -178,7 +178,7 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
     setLoadingReflection(true);
     setReflection(null);
     const data = await getReflection(sessionId);
-    setReflection(data.reflection || "You're here, and that matters. I'm with you. 💙");
+    setReflection(data.reflection || "You're here, and that matters. I'm with you.");
     setLoadingReflection(false);
   };
 
@@ -208,40 +208,40 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
     >
       {/* HEADER */}
       <header
-        className={`p-6 border-b flex items-center justify-between transition-all ${
+        className={`p-6 border-b flex items-center justify-between transition-colors ${
           darkMode
             ? 'bg-slate-900/50 border-slate-800 shadow-none'
             : 'bg-white border-slate-200 shadow-sm'
         }`}
       >
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-2xl flex items-center justify-center text-2xl shadow-inner transform hover:rotate-12 transition-transform">
-            🤖
+          <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-2xl flex items-center justify-center text-lg font-medium text-indigo-700 dark:text-indigo-200">
+            M
           </div>
           <div>
             <h2
-              className={`text-xl font-bold leading-tight ${
+              className={`text-xl font-medium leading-tight ${
                 darkMode ? 'text-white' : 'text-slate-900'
               }`}
             >
-              MindEase Companion 👋
+              MindEase Companion
             </h2>
             <p className="text-xs text-green-600 flex items-center gap-2 font-semibold">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className=" absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
-              Active Support | Ready to listen 👂
+              Active Support | Ready to listen
             </p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={openReflection}
-            title="A moment for you ✨"
+            title="A moment for you"
             className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
           >
-            <Sparkles className="text-indigo-400 animate-pulse" size={20} />
+            <Sparkles className="text-indigo-400" size={20} />
           </button>
           <button
             onClick={() => setShowArchive(!showArchive)}
@@ -264,25 +264,25 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
             <div className="p-5 relative">
               <button
                 onClick={() => setShowCrisisBanner(false)}
-                className="absolute top-3 right-4 text-red-400 hover:text-red-600 font-bold"
+                className="absolute top-3 right-4 text-red-400 hover:text-red-600 font-medium"
               >
                 ✕
               </button>
-              <p className="font-black text-red-700 mb-2 flex items-center gap-2">
+              <p className="font-semibold text-red-700 mb-2 flex items-center gap-2">
                 <AlertCircle size={18} /> You are not alone — support is available right now
               </p>
               <div className="text-sm text-red-800 space-y-1">
-                <p><span className="font-bold">Umang (24/7, free):</span> 0311-7786264</p>
-                <p><span className="font-bold">National Youth Helpline:</span> 0800-69457</p>
-                <p><span className="font-bold">Emergency (Pakistan):</span> 1122</p>
+                <p><span className="font-medium">Umang (24/7, free):</span> 0311-7786264</p>
+                <p><span className="font-medium">National Youth Helpline:</span> 0800-69457</p>
+                <p><span className="font-medium">Emergency (Pakistan):</span> 1122</p>
                 <p>
                   More verified helplines:{' '}
-                  <a href="https://findahelpline.com/countries/pk" target="_blank" rel="noopener noreferrer" className="underline font-bold">
+                  <a href="https://findahelpline.com/countries/pk" target="_blank" rel="noopener noreferrer" className="underline font-medium">
                     findahelpline.com/pk
                   </a>
                 </p>
               </div>
-              <p className="text-xs text-red-500 mt-2 italic">I'm still here with you. We can keep talking.</p>
+              <p className="text-xs text-red-500 mt-2">I'm still here with you. We can keep talking.</p>
             </div>
           </motion.div>
         )}
@@ -295,18 +295,17 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/50"
             onClick={() => setReflection(null)}
           >
             <motion.div
               initial={{ scale: 0.9 }} animate={{ scale: 1 }}
               onClick={(e) => e.stopPropagation()}
-              className={`max-w-md w-full rounded-[2rem] p-8 shadow-2xl text-center ${darkMode ? 'bg-slate-800' : 'bg-white'}`}
+              className={`max-w-md w-full rounded-2xl p-8 shadow-sm text-center ${darkMode ? 'bg-slate-800' : 'bg-white'}`}
             >
-              <div className="text-4xl mb-4">✨</div>
-              <h3 className={`text-xl font-black mb-4 ${darkMode ? 'text-white' : 'text-slate-900'}`}>A moment for you</h3>
+              <h3 className={`text-xl font-semibold mb-4 ${darkMode ? 'text-white' : 'text-slate-900'}`}>A moment for you</h3>
               {loadingReflection ? (
-                <p className="text-slate-400 italic">Taking a moment...</p>
+                <p className="text-slate-400">Taking a moment...</p>
               ) : (
                 <p className={`text-lg leading-relaxed font-medium ${darkMode ? 'text-slate-200' : 'text-slate-700'}`}>
                   {reflection}
@@ -314,9 +313,9 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
               )}
               <button
                 onClick={() => setReflection(null)}
-                className="mt-6 px-6 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-colors"
+                className="mt-6 px-6 py-2.5 bg-indigo-600 text-white rounded-xl font-medium text-sm hover:bg-indigo-700 transition-colors"
               >
-                Thank you 💙
+                Thank you
               </button>
             </motion.div>
           </motion.div>
@@ -325,9 +324,9 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
 
       {/* ARCHIVE PANEL */}
       {showArchive && (
-        <div className="absolute top-24 right-6 z-50 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-5 w-80 max-h-96 overflow-y-auto">
+        <div className="absolute top-24 right-6 z-50 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm p-5 w-80 max-h-96 overflow-y-auto">
           <div className="flex items-center justify-between mb-3">
-            <p className="font-bold text-slate-900 dark:text-white">Past Chats</p>
+            <p className="font-medium text-slate-900 dark:text-white">Past Chats</p>
             <button
               onClick={() => setShowArchive(false)}
               className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm"
@@ -353,7 +352,7 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
                   }}
                   className="w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
                 >
-                  <p className="font-bold text-sm text-slate-900 dark:text-white">
+                  <p className="font-medium text-sm text-slate-900 dark:text-white">
                     {new Date(s.started + ' UTC').toLocaleString(undefined, {
                       month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
                     })}
@@ -375,7 +374,7 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
             key={msg.id}
             initial={{ opacity: 0, scale: 0.9, x: msg.role === 'user' ? 20 : -20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
-            className={`max-w-xl p-6 rounded-3xl leading-relaxed border-2 transition-all ${
+            className={`max-w-xl p-6 rounded-2xl leading-relaxed border-2 transition-colors ${
               msg.role === 'user'
                 ? 'ml-auto bg-indigo-600 text-white border-transparent rounded-tr-none'
                 : darkMode
@@ -386,7 +385,7 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
             {msg.content && <p className="text-lg whitespace-pre-wrap">{msg.role === 'assistant' ? renderInline(msg.content) : msg.content}</p>}
             {msg.subtext && (
               <p
-                className={`mt-3 text-sm opacity-70 italic ${
+                className={`mt-3 text-sm opacity-70 ${
                   msg.role === 'user' ? 'text-indigo-100' : 'text-slate-500'
                 }`}
               >
@@ -422,7 +421,7 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
 
       {/* INPUT AREA */}
       <div
-        className={`p-6 border-t transition-all ${
+        className={`p-6 border-t transition-colors ${
           darkMode
             ? 'bg-slate-900 border-slate-800'
             : 'bg-white border-slate-200 shadow-[0_-15px_30px_-5px_rgba(0,0,0,0.05)]'
@@ -437,12 +436,12 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             disabled={isTyping || isStreaming}
-            className={`flex-1 p-4 rounded-2xl outline-none focus:ring-4 focus:ring-indigo-500/20 transition-all font-medium border-2 disabled:opacity-50 ${
+            className={`flex-1 p-4 rounded-2xl outline-none focus:ring-4 focus:ring-indigo-500/20 transition-colors font-medium border-2 disabled:opacity-50 ${
               darkMode
                 ? 'bg-slate-800 text-white border-transparent placeholder-slate-500'
-                : 'bg-white text-slate-900 border-slate-400 shadow-xl shadow-slate-200/50 placeholder-slate-500'
+                : 'bg-white text-slate-900 border-slate-400 shadow-sm placeholder-slate-500'
             }`}
-            placeholder="Share your thoughts anonymously... ✍️"
+            placeholder="Share your thoughts anonymously..."
           />
 
           <motion.button
@@ -451,14 +450,14 @@ export default function Chat({ darkMode, showCrisis, setShowCrisis, sessionId, v
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             disabled={!isTyping && !isStreaming && !inputValue.trim()}
-            className={`text-white p-4 rounded-2xl shadow-xl transition-all flex items-center justify-center min-w-[56px] disabled:opacity-50 disabled:cursor-not-allowed ${(isTyping || isStreaming) ? 'bg-red-600 hover:bg-red-700 shadow-red-500/40' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/40'}`}
+            className={`text-white p-4 rounded-2xl shadow-sm transition-colors flex items-center justify-center min-w-[56px] disabled:opacity-50 disabled:cursor-not-allowed ${(isTyping || isStreaming) ? 'bg-red-600 hover:bg-red-700' : 'bg-indigo-600 hover:bg-indigo-700'}`}
           >
             {(isTyping || isStreaming) ? <Square size={24} /> : <Send size={24} />}
           </motion.button>
         </form>
 
-        <p className="text-[10px] text-center mt-4 text-slate-400 uppercase tracking-widest font-bold">
-          MindEase AI: Encrypted &amp; Private Support for Your Mental Well-being 🔒
+        <p className="text-[10px] text-center mt-4 text-slate-400 font-medium">
+          MindEase AI: Encrypted &amp; Private Support for Your Mental Well-being
         </p>
       </div>
     </div>

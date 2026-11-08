@@ -126,16 +126,16 @@ const handleAdminId = async () => {
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+        className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/60"
         onClick={onClose}
       >
         <motion.div
           initial={{ scale: 0.95, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 20 }}
           onClick={(e) => e.stopPropagation()}
-          className={`w-full max-w-lg rounded-[2rem] p-8 shadow-2xl border ${card}`}
+          className={`w-full max-w-lg rounded-2xl p-8 shadow-sm border ${card}`}
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className={`text-2xl font-black ${text}`}>Settings ⚙️</h2>
+            <h2 className={`text-2xl font-semibold ${text}`}>Settings</h2>
             <button onClick={onClose} className={`p-2 rounded-full ${darkMode ? 'hover:bg-slate-700 text-slate-400' : 'hover:bg-slate-100 text-slate-500'}`}>
               <X size={22} />
             </button>
@@ -143,7 +143,7 @@ const handleAdminId = async () => {
 
           {/* Your Session ID — so you never lose it */}
           <div className={`p-5 rounded-2xl border mb-4 ${darkMode ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-slate-50'}`}>
-            <p className={`font-bold mb-1 text-sm ${text}`}>Your Session ID 🔑 (admin: {String(isAdmin)})</p>
+            <p className={`font-medium mb-1 text-sm ${text}`}>Your Session ID (admin: {String(isAdmin)})</p>
             <p className={`text-xs mb-3 ${sub}`}>Save this — you need it (with your password) to log back in.</p>
             <div className="flex items-center gap-2">
               {isAdmin ? (
@@ -151,10 +151,10 @@ const handleAdminId = async () => {
                   value={newId}
                   onChange={(e) => setNewId(e.target.value)}
                   placeholder={currentId}
-                  className={`flex-1 px-4 py-3 rounded-xl font-mono font-bold text-sm outline-none border ${darkMode ? 'bg-slate-800 text-indigo-300 border-slate-700' : 'bg-white text-indigo-600 border-slate-200'}`}
+                  className={`flex-1 px-4 py-3 rounded-xl font-mono font-medium text-sm outline-none border ${darkMode ? 'bg-slate-800 text-indigo-300 border-slate-700' : 'bg-white text-indigo-600 border-slate-200'}`}
                 />
               ) : (
-                <code className={`flex-1 px-4 py-3 rounded-xl font-mono font-bold text-sm break-all ${darkMode ? 'bg-slate-800 text-indigo-300' : 'bg-white text-indigo-600 border border-slate-200'}`}>
+                <code className={`flex-1 px-4 py-3 rounded-xl font-mono font-medium text-sm break-all ${darkMode ? 'bg-slate-800 text-indigo-300' : 'bg-white text-indigo-600 border border-slate-200'}`}>
                   {showId ? currentId : '•'.repeat((currentId || '').length || 12)}
                 </code>
               )}
@@ -176,23 +176,23 @@ const handleAdminId = async () => {
               )}
               {isAdmin ? (
                 <button onClick={handleAdminId}
-                  className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-colors">
+                  className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-medium text-sm hover:bg-indigo-700 transition-colors">
                   Set
                 </button>
               ) : (
                 <button
                   onClick={() => { navigator.clipboard.writeText(currentId); setMsg({ type: 'ok', text: 'Session ID copied!' }); }}
-                  className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-colors">
+                  className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-medium text-sm hover:bg-indigo-700 transition-colors">
                   Copy
                 </button>
               )}
             </div>
             {confirmNewId && (
             <div className="mb-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
-              <p className="text-sm text-amber-800 font-bold mb-2">Get a new ID? Your data stays, but you must save the new ID to log in again.</p>
+              <p className="text-sm text-amber-800 font-medium mb-2">Get a new ID? Your data stays, but you must save the new ID to log in again.</p>
               <div className="flex gap-2">
-                <button onClick={doNewId} className="flex-1 py-2 bg-amber-500 text-white rounded-lg font-bold text-sm hover:bg-amber-600">Yes, new ID</button>
-                <button onClick={() => setConfirmNewId(false)} className="px-4 py-2 rounded-lg font-bold text-sm text-slate-600 hover:bg-slate-100">Cancel</button>
+                <button onClick={doNewId} className="flex-1 py-2 bg-amber-500 text-white rounded-lg font-medium text-sm hover:bg-amber-600">Yes, new ID</button>
+                <button onClick={() => setConfirmNewId(false)} className="px-4 py-2 rounded-lg font-medium text-sm text-slate-600 hover:bg-slate-100">Cancel</button>
               </div>
             </div>
           )}
@@ -200,11 +200,11 @@ const handleAdminId = async () => {
 
           
           <div className={`p-5 rounded-2xl border mb-4 ${darkMode ? 'border-slate-700' : 'border-slate-200'}`}>
-            <p className={`font-bold mb-3 ${text}`}>Change Nickname</p>
+            <p className={`font-medium mb-3 ${text}`}>Change Nickname</p>
             <div className="flex gap-2">
               <input value={nick} onChange={(e) => setNick(e.target.value)} placeholder="New nickname"
                 className={`flex-1 p-3 rounded-xl outline-none border text-sm ${darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'}`} />
-              <button onClick={handleNick} className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700">Save</button>
+              <button onClick={handleNick} className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-medium text-sm hover:bg-indigo-700">Save</button>
             </div>
           </div>
           {msg && (
@@ -217,7 +217,7 @@ const handleAdminId = async () => {
 
           {/* CHANGE PASSWORD */}
           <div className={`p-5 rounded-2xl border mb-4 ${darkMode ? 'border-slate-700' : 'border-slate-200'}`}>
-            <p className={`font-bold mb-3 flex items-center gap-2 ${text}`}><Lock size={16} /> Change Password</p>
+            <p className={`font-medium mb-3 flex items-center gap-2 ${text}`}><Lock size={16} /> Change Password</p>
             <input
               type="password" value={oldPw} onChange={(e) => setOldPw(e.target.value)}
               placeholder="Current password"
@@ -229,7 +229,7 @@ const handleAdminId = async () => {
               className={`w-full p-3 rounded-xl outline-none border mb-3 text-sm ${darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`}
             />
             <button onClick={handleChangePw} disabled={busy}
-              className="w-full py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-colors disabled:opacity-60">
+              className="w-full py-2.5 bg-indigo-600 text-white rounded-xl font-medium text-sm hover:bg-indigo-700 transition-colors disabled:opacity-60">
               Update Password
             </button>
           </div>
@@ -239,7 +239,7 @@ const handleAdminId = async () => {
           {!isAdmin && (
           <div className={`p-5 rounded-2xl border mb-4 ${darkMode ? 'border-slate-700' : 'border-slate-200'}`}>
             <p className={`text-xs mb-3 ${sub}`}>Erases all your conversations and journal entries. Your account stays.</p>
-            {clearMsg && <p className="text-xs mb-3 font-bold text-emerald-600">✓ {clearMsg}</p>}
+            {clearMsg && <p className="text-xs mb-3 font-medium text-emerald-600">✓ {clearMsg}</p>}
             {confirm === 'clear' ? (
               <div className="space-y-2">
                 {!actionForgot ? (
@@ -248,27 +248,27 @@ const handleAdminId = async () => {
                       placeholder="Enter your password to confirm"
                       className={`w-full p-2.5 rounded-xl border text-sm outline-none ${darkMode ? 'bg-slate-800 border-slate-600 text-white' : 'bg-white border-slate-300'}`} />
                     <div className="flex gap-2">
-                      <button onClick={handleClear} disabled={busy || !actionPw} className="flex-1 py-2.5 bg-amber-500 text-white rounded-xl font-bold text-sm hover:bg-amber-600 disabled:opacity-60">Confirm clear</button>
-                      <button onClick={resetActionState} className={`px-4 py-2.5 rounded-xl font-bold text-sm ${darkMode ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'}`}>Cancel</button>
+                      <button onClick={handleClear} disabled={busy || !actionPw} className="flex-1 py-2.5 bg-amber-500 text-white rounded-xl font-medium text-sm hover:bg-amber-600 disabled:opacity-60">Confirm clear</button>
+                      <button onClick={resetActionState} className={`px-4 py-2.5 rounded-xl font-medium text-sm ${darkMode ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'}`}>Cancel</button>
                     </div>
-                    <button onClick={openForgot} className="text-xs font-bold text-indigo-500 hover:text-indigo-600">Forgot password?</button>
+                    <button onClick={openForgot} className="text-xs font-medium text-indigo-500 hover:text-indigo-600">Forgot password?</button>
                   </>
                 ) : (
                   <>
-                    <p className="text-xs font-bold">{actionQuestion}</p>
+                    <p className="text-xs font-medium">{actionQuestion}</p>
                     <input type="text" value={actionAnswer} onChange={(e) => setActionAnswer(e.target.value)}
                       placeholder="Your answer"
                       className={`w-full p-2.5 rounded-xl border text-sm outline-none ${darkMode ? 'bg-slate-800 border-slate-600 text-white' : 'bg-white border-slate-300'}`} />
                     <div className="flex gap-2">
-                      <button onClick={verifyAndRun} disabled={busy || !actionAnswer} className="flex-1 py-2.5 bg-amber-500 text-white rounded-xl font-bold text-sm hover:bg-amber-600 disabled:opacity-60">Verify & clear</button>
-                      <button onClick={resetActionState} className={`px-4 py-2.5 rounded-xl font-bold text-sm ${darkMode ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'}`}>Cancel</button>
+                      <button onClick={verifyAndRun} disabled={busy || !actionAnswer} className="flex-1 py-2.5 bg-amber-500 text-white rounded-xl font-medium text-sm hover:bg-amber-600 disabled:opacity-60">Verify & clear</button>
+                      <button onClick={resetActionState} className={`px-4 py-2.5 rounded-xl font-medium text-sm ${darkMode ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'}`}>Cancel</button>
                     </div>
                   </>
                 )}
               </div>
             ) : (
               <button onClick={() => { setMsg(null); resetActionState(); setConfirm('clear'); }}
-                className="w-full py-2.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl font-bold text-sm hover:bg-amber-100 transition-colors">
+                className="w-full py-2.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl font-medium text-sm hover:bg-amber-100 transition-colors">
                 Clear my chats &amp; journals
               </button>
             )}
@@ -279,7 +279,7 @@ const handleAdminId = async () => {
           {/* DELETE ACCOUNT */}
           {!isAdmin && (
           <div className="p-5 rounded-2xl border border-red-200 bg-red-50/50">
-            <p className="font-bold mb-1 text-red-700 flex items-center gap-2"><Trash2 size={16} /> Delete Profile Forever</p>
+            <p className="font-medium mb-1 text-red-700 flex items-center gap-2"><Trash2 size={16} /> Delete Profile Forever</p>
             <p className="text-xs mb-3 text-red-500">Permanently deletes your account and everything in it. This cannot be undone.</p>
             {confirm === 'delete' ? (
               <div className="space-y-2">
@@ -289,27 +289,27 @@ const handleAdminId = async () => {
                       placeholder="Enter your password to confirm"
                       className={`w-full p-2.5 rounded-xl border text-sm outline-none ${darkMode ? 'bg-slate-800 border-slate-600 text-white' : 'bg-white border-slate-300'}`} />
                     <div className="flex gap-2">
-                      <button onClick={handleDelete} disabled={busy || !actionPw} className="flex-1 py-2.5 bg-red-600 text-white rounded-xl font-bold text-sm hover:bg-red-700 disabled:opacity-60">Confirm delete</button>
-                      <button onClick={resetActionState} className="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100">Cancel</button>
+                      <button onClick={handleDelete} disabled={busy || !actionPw} className="flex-1 py-2.5 bg-red-600 text-white rounded-xl font-medium text-sm hover:bg-red-700 disabled:opacity-60">Confirm delete</button>
+                      <button onClick={resetActionState} className="px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100">Cancel</button>
                     </div>
-                    <button onClick={openForgot} className="text-xs font-bold text-indigo-500 hover:text-indigo-600">Forgot password?</button>
+                    <button onClick={openForgot} className="text-xs font-medium text-indigo-500 hover:text-indigo-600">Forgot password?</button>
                   </>
                 ) : (
                   <>
-                    <p className="text-xs font-bold">{actionQuestion}</p>
+                    <p className="text-xs font-medium">{actionQuestion}</p>
                     <input type="text" value={actionAnswer} onChange={(e) => setActionAnswer(e.target.value)}
                       placeholder="Your answer"
                       className={`w-full p-2.5 rounded-xl border text-sm outline-none ${darkMode ? 'bg-slate-800 border-slate-600 text-white' : 'bg-white border-slate-300'}`} />
                     <div className="flex gap-2">
-                      <button onClick={verifyAndRun} disabled={busy || !actionAnswer} className="flex-1 py-2.5 bg-red-600 text-white rounded-xl font-bold text-sm hover:bg-red-700 disabled:opacity-60">Verify &amp; delete</button>
-                      <button onClick={resetActionState} className="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100">Cancel</button>
+                      <button onClick={verifyAndRun} disabled={busy || !actionAnswer} className="flex-1 py-2.5 bg-red-600 text-white rounded-xl font-medium text-sm hover:bg-red-700 disabled:opacity-60">Verify &amp; delete</button>
+                      <button onClick={resetActionState} className="px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100">Cancel</button>
                     </div>
                   </>
                 )}
               </div>
             ) : (
               <button onClick={() => { setMsg(null); resetActionState(); setConfirm('delete'); }}
-                className="w-full py-2.5 bg-white text-red-600 border border-red-300 rounded-xl font-bold text-sm hover:bg-red-100 transition-colors">
+                className="w-full py-2.5 bg-white text-red-600 border border-red-300 rounded-xl font-medium text-sm hover:bg-red-100 transition-colors">
                 Delete my profile forever
               </button>
             )}

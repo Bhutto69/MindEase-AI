@@ -15,15 +15,15 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
   const [showFeedback, setShowFeedback] = useState(false);
 
  const userItems = [
-    { icon: <MessageCircle size={20}/>, label: 'AI Chat 💬', path: '/chat' },
-    { icon: <BarChart3 size={20}/>, label: 'Analytics 📊', path: '/dashboard' },
-    { icon: <NotebookPen size={20}/>, label: 'Mind Dump 🧠', path: '/journal' },
-    { icon: <Dumbbell size={20}/>, label: 'Mind Gym 💪', path: '/resources' },
+    { icon: <MessageCircle size={20}/>, label: 'AI Chat', path: '/chat' },
+    { icon: <BarChart3 size={20}/>, label: 'Analytics', path: '/dashboard' },
+    { icon: <NotebookPen size={20}/>, label: 'Mind Dump', path: '/journal' },
+    { icon: <Dumbbell size={20}/>, label: 'Mind Gym', path: '/resources' },
   ];
 
   // Admins get the real user nav plus a way back into the panel.
   const navItems = isAdmin
-    ? [{ icon: <BarChart3 size={20}/>, label: 'Admin Panel 🛡️', path: '/admin' }, ...userItems]
+    ? [{ icon: <BarChart3 size={20}/>, label: 'Admin Panel', path: '/admin' }, ...userItems]
     : userItems;
 
   const handleLogout = () => {
@@ -40,8 +40,8 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
   ];
 
   return (
-    <nav className={`${isOpen ? 'w-64' : 'w-20'} h-screen fixed left-0 top-0 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 transition-all duration-300 z-50 flex flex-col p-4`}>
-      <button onClick={toggleSidebar} className="absolute -right-3 top-10 bg-indigo-600 text-white rounded-full p-1 shadow-lg z-[60]">
+    <nav className={`${isOpen ? 'w-64' : 'w-20'} h-screen fixed left-0 top-0 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 transition-colors duration-300 z-50 flex flex-col p-4`}>
+      <button onClick={toggleSidebar} className="absolute -right-3 top-10 bg-indigo-600 text-white rounded-full p-1 shadow-sm z-[60]">
         {isOpen ? <ChevronLeft size={16}/> : <ChevronRight size={16}/>}
       </button>
 
@@ -49,14 +49,14 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
       {/* LOGO + moon toggle */}
       <div className="flex items-center justify-between mb-10 px-2 mt-2">
         <div className="flex items-center gap-3">
-          <div className="min-w-[40px] h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold">✨</div>
-          {isOpen && <h1 className="text-xl font-bold tracking-tight dark:text-white truncate">MindEase AI</h1>}
+          <div className="min-w-[40px] h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-medium">M</div>
+          {isOpen && <h1 className="text-xl font-medium tracking-tight dark:text-white truncate">MindEase AI</h1>}
         </div>
         {isOpen && (
           <button
             onClick={toggleDarkMode}
             title={darkMode ? 'Light mode' : 'Dark mode'}
-            className={`p-2 rounded-full transition-all ${darkMode ? 'text-yellow-400 hover:bg-slate-800' : 'text-slate-500 hover:bg-slate-200'}`}
+            className={`p-2 rounded-full transition-colors ${darkMode ? 'text-yellow-400 hover:bg-slate-800' : 'text-slate-500 hover:bg-slate-200'}`}
           >
             {darkMode ? <Sun size={18}/> : <Moon size={18}/>}
           </button>
@@ -69,14 +69,14 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
         {!isAdmin && (
           <button
             onClick={onNewChat}
-            className="w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 active:bg-indigo-600 active:text-white active:scale-95"
+            className="w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-colors text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 active:bg-indigo-600 active:text-white active:scale-95"
           >
             <Plus size={20}/> {isOpen && <span className="font-medium">New Chat</span>}
           </button>
         )}
         {navItems.map((item) => (
           <Link key={item.path} to={item.path}
-            className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${location.pathname === item.path ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800'}`}>
+            className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-colors ${location.pathname === item.path ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800'}`}>
             {item.icon} {isOpen && <span className="font-medium">{item.label}</span>}
           </Link>
         ))}
@@ -92,13 +92,13 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
               onClick={onEndSession}
               className="w-full flex items-center gap-2 justify-center p-3 rounded-2xl bg-slate-700 text-white hover:bg-slate-600 transition"
             >
-              <Plus size={18}/> {isOpen && <span className="font-bold text-xs">END SESSION</span>}
+              <Plus size={18}/> {isOpen && <span className="font-medium text-xs">End session</span>}
             </button>
             <button
               onClick={onNewTestUser}
               className="w-full flex items-center gap-2 justify-center p-3 rounded-2xl bg-emerald-600 text-white hover:bg-emerald-500 transition"
             >
-              <User size={18}/> {isOpen && <span className="font-bold text-xs">NEW USER</span>}
+              <User size={18}/> {isOpen && <span className="font-medium text-xs">New user</span>}
             </button>
             {isOpen && testUser && (
               <div className="px-2 pt-1 text-[10px] leading-tight text-slate-400 font-mono break-all">
@@ -113,13 +113,13 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
               onClick={onEndSession}
               className="w-full flex items-center gap-2 justify-center p-3 rounded-2xl bg-slate-700 text-white hover:bg-slate-600 transition"
             >
-              <Plus size={18}/> {isOpen && <span className="font-bold text-xs">END SESSION</span>}
+              <Plus size={18}/> {isOpen && <span className="font-medium text-xs">End session</span>}
             </button>
             <button
               onClick={onCrisisClick}
               className="w-full flex items-center gap-2 justify-center p-3 rounded-2xl bg-rose-600 text-white hover:bg-rose-500 transition"
             >
-              <AlertCircle size={18}/> {isOpen && <span className="font-bold text-xs">CRISIS ALERT 🚨</span>}
+              <AlertCircle size={18}/> {isOpen && <span className="font-medium text-xs">Crisis help</span>}
             </button>
           </div>
         )}
@@ -141,7 +141,7 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
-              className={`absolute bottom-16 left-0 w-full rounded-2xl shadow-2xl border p-2 z-[70] ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}
+              className={`absolute bottom-16 left-0 w-full rounded-2xl shadow-sm border p-2 z-[70] ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}
             >
               {profileItems.map((p) => (
                 <button
@@ -155,7 +155,7 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
               <div className={`my-1 border-t ${darkMode ? 'border-slate-700' : 'border-slate-200'}`}></div>
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
               >
                 <LogOut size={16}/> Logout
               </button>
@@ -166,12 +166,12 @@ export default function Navbar({ darkMode, toggleDarkMode, isOpen, toggleSidebar
         {/* Profile button */}
         <button
           onClick={() => setShowProfile(!showProfile)}
-          className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${showProfile ? 'bg-indigo-600 text-white' : darkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-200'}`}
+          className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${showProfile ? 'bg-indigo-600 text-white' : darkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-200'}`}
         >
           <div className="min-w-[32px] h-8 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center">
             <User size={16} className="text-indigo-600 dark:text-indigo-300"/>
           </div>
-          {isOpen && <span className="font-bold text-sm truncate">{nickname || 'Profile'}</span>}
+          {isOpen && <span className="font-medium text-sm truncate">{nickname || 'Profile'}</span>}
         </button>
       </div>
 

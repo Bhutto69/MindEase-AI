@@ -63,11 +63,11 @@ export default function Resources({ darkMode, sessionId }) {
       icon: <Anchor size={24} />,
       theme: { bg: "bg-rose-50", text: "text-rose-900", btn: "bg-rose-200 text-rose-800 hover:bg-rose-300" },
       content: [
-        "👀 Acknowledge 5 things you see around you.",
-        "✋ Acknowledge 4 things you can touch.",
-        "👂 Acknowledge 3 things you can hear.",
-        "👃 Acknowledge 2 things you can smell.",
-        "👅 Acknowledge 1 thing you can taste.",
+        " Acknowledge 5 things you see around you.",
+        " Acknowledge 4 things you can touch.",
+        " Acknowledge 3 things you can hear.",
+        " Acknowledge 2 things you can smell.",
+        " Acknowledge 1 thing you can taste.",
       ],
     },
     {
@@ -142,25 +142,25 @@ export default function Resources({ darkMode, sessionId }) {
 
       {/* HEADER */}
       <div className="flex items-center justify-between mb-8">
-        <h1 className={`text-3xl font-bold flex items-center gap-3 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-3xl font-medium flex items-center gap-3 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
           Wellness Sanctuary <Layout className="text-indigo-500" size={32} />
         </h1>
         <button onClick={() => setZenMode(true)}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg transition-all active:scale-95 flex items-center gap-2">
+          className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-medium shadow-sm transition-colors active:scale-95 flex items-center gap-2">
           <Sparkles size={18} /> Start Zen Mode
         </button>
       </div>
 
       {/* MOTIVATIONAL QUOTE CARD */}
       <motion.div
-        className={`rounded-[2rem] p-8 mb-8 border-2 relative overflow-hidden ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-lg shadow-slate-200/40'}`}
+        className={`rounded-2xl p-8 mb-8 border-2 relative overflow-hidden ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
-            <p className="text-xs font-black uppercase tracking-widest text-indigo-400 mb-3">A thought for you 💭</p>
+            <p className="text-xs font-semibold text-indigo-400 mb-3">A thought for you</p>
             <AnimatePresence mode="wait">
               <motion.div key={quoteIndex} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                <p className={`text-xl md:text-2xl font-bold leading-relaxed ${darkMode ? 'text-white' : 'text-slate-800'}`}>
+                <p className={`text-xl md:text-2xl font-medium leading-relaxed ${darkMode ? 'text-white' : 'text-slate-800'}`}>
                   "{QUOTES[quoteIndex].text}"
                 </p>
                 <p className="text-sm text-slate-400 mt-3 font-medium">— {QUOTES[quoteIndex].author}</p>
@@ -176,16 +176,16 @@ export default function Resources({ darkMode, sessionId }) {
 
       {/* IMMEDIATE RELIEF */}
       <motion.div whileHover={{ y: -5 }} onClick={() => setZenMode(true)}
-        className="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-[2rem] p-10 text-white shadow-xl shadow-indigo-500/20 cursor-pointer relative overflow-hidden mb-12">
+        className="bg-indigo-700 rounded-2xl p-10 text-white shadow-sm cursor-pointer relative overflow-hidden mb-12">
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center">
           <div>
             <Wind size={40} className="mb-6 opacity-90" />
-            <h2 className="text-3xl font-bold mb-2">Immediate Relief</h2>
+            <h2 className="text-3xl font-medium mb-2">Immediate Relief</h2>
             <p className="text-indigo-100 opacity-90 font-medium text-lg max-w-xl">
               Feeling overwhelmed? Tap here to start a guided breathing session to reset your nervous system.
             </p>
           </div>
-          <div className="mt-6 md:mt-0 bg-white/20 backdrop-blur-md px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+          <div className="mt-6 md:mt-0 bg-white/20 px-6 py-3 rounded-xl font-medium flex items-center gap-2">
             Begin Session <ArrowRight size={20} />
           </div>
         </div>
@@ -193,32 +193,32 @@ export default function Resources({ darkMode, sessionId }) {
       </motion.div>
 
       {/* EXERCISES */}
-      <h2 className={`text-2xl font-black mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>Therapeutic Practices</h2>
+      <h2 className={`text-2xl font-semibold mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>Therapeutic Practices</h2>
       <p className={`mb-6 text-sm font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
         Every practice below is grounded in evidence-based clinical research. ✓
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
         {exercises.map((ex) => (
           <motion.div key={ex.id} whileHover={{ y: -5 }}
-            className={`p-8 rounded-[2rem] border-2 transition-all relative ${darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-lg shadow-slate-200/40'}`}>
+            className={`p-8 rounded-2xl border-2 transition-colors relative ${darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'}`}>
             <div className="flex justify-between items-start mb-4">
               <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${darkMode ? 'bg-slate-800 text-white' : ex.theme.bg + ' ' + ex.theme.text}`}>
                 {ex.icon}
               </div>
-              <span className={`text-xs font-bold px-3 py-1 rounded-full ${darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'}`}>{ex.time}</span>
+              <span className={`text-xs font-medium px-3 py-1 rounded-full ${darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'}`}>{ex.time}</span>
             </div>
             <div className="mb-4">
-              <h3 className="text-xl font-bold mb-1">{ex.title}</h3>
-              <span className={`text-xs font-bold uppercase tracking-wider ${darkMode ? 'text-indigo-400' : ex.theme.text.replace('900', '500')}`}>{ex.tag}</span>
+              <h3 className="text-xl font-medium mb-1">{ex.title}</h3>
+              <span className={`text-xs font-medium ${darkMode ? 'text-indigo-400' : ex.theme.text.replace('900', '500')}`}>{ex.tag}</span>
             </div>
             <p className={`mb-4 font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>{ex.description}</p>
             {ex.evidence && (
-              <div className={`inline-flex items-center gap-1.5 mb-6 px-3 py-1.5 rounded-full text-xs font-bold ${darkMode ? 'bg-emerald-900/30 text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
+              <div className={`inline-flex items-center gap-1.5 mb-6 px-3 py-1.5 rounded-full text-xs font-medium ${darkMode ? 'bg-emerald-900/30 text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
                 <span className="text-[10px]">✓</span> {ex.evidence}
               </div>
             )}
             <button onClick={() => setSelectedExercise(ex)}
-              className={`w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors ${darkMode ? 'bg-slate-800 hover:bg-slate-700 text-white' : ex.theme.btn}`}>
+              className={`w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2 transition-colors ${darkMode ? 'bg-slate-800 hover:bg-slate-700 text-white' : ex.theme.btn}`}>
               Start Exercise <ArrowRight size={16} />
             </button>
           </motion.div>
@@ -226,7 +226,7 @@ export default function Resources({ darkMode, sessionId }) {
       </div>
 
       {/* HELPFUL READS */}
-      <h2 className={`text-2xl font-black mb-2 flex items-center gap-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+      <h2 className={`text-2xl font-semibold mb-2 flex items-center gap-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
         <BookOpen size={24} className="text-indigo-500" /> Helpful Reads
       </h2>
       <p className={`mb-6 text-sm font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
@@ -234,12 +234,12 @@ export default function Resources({ darkMode, sessionId }) {
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         {READS.map((r, i) => (
-          <div key={i} className={`p-6 rounded-2xl border-2 flex gap-4 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-md shadow-slate-200/30'}`}>
+          <div key={i} className={`p-6 rounded-2xl border-2 flex gap-4 ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-md'}`}>
             <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${darkMode ? 'bg-slate-800 text-indigo-300' : 'bg-indigo-50 text-indigo-600'}`}>
               {r.icon}
             </div>
             <div>
-              <p className={`font-bold mb-1 ${darkMode ? 'text-white' : 'text-slate-900'}`}>{r.title}</p>
+              <p className={`font-medium mb-1 ${darkMode ? 'text-white' : 'text-slate-900'}`}>{r.title}</p>
               <p className={`text-sm leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>{r.tip}</p>
             </div>
           </div>
@@ -250,9 +250,9 @@ export default function Resources({ darkMode, sessionId }) {
       <AnimatePresence>
         {selectedExercise && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60">
             <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-              className={`w-full max-w-lg rounded-[2.5rem] p-8 shadow-2xl relative ${darkMode ? 'bg-slate-900 border border-slate-700' : 'bg-white'}`}>
+              className={`w-full max-w-lg rounded-2xl p-8 shadow-sm relative ${darkMode ? 'bg-slate-900 border border-slate-700' : 'bg-white'}`}>
               <button onClick={() => setSelectedExercise(null)}
                 className="absolute top-6 right-6 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                 <X size={24} className={darkMode ? 'text-white' : 'text-slate-900'} />
@@ -260,14 +260,14 @@ export default function Resources({ darkMode, sessionId }) {
               <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${darkMode ? 'bg-slate-800 text-white' : selectedExercise.theme.bg + ' ' + selectedExercise.theme.text}`}>
                 {selectedExercise.icon}
               </div>
-              <h2 className={`text-3xl font-black mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>{selectedExercise.title}</h2>
-              <p className="text-slate-500 font-bold mb-3 uppercase tracking-wider text-xs">{selectedExercise.tag} • {selectedExercise.time}</p>
+              <h2 className={`text-3xl font-semibold mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>{selectedExercise.title}</h2>
+              <p className="text-slate-500 font-medium mb-3 text-xs">{selectedExercise.tag} • {selectedExercise.time}</p>
               {selectedExercise.evidence && (
-                <div className={`inline-flex items-center gap-1.5 mb-6 px-3 py-1.5 rounded-full text-xs font-bold ${darkMode ? 'bg-emerald-900/30 text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
+                <div className={`inline-flex items-center gap-1.5 mb-6 px-3 py-1.5 rounded-full text-xs font-medium ${darkMode ? 'bg-emerald-900/30 text-emerald-300' : 'bg-emerald-50 text-emerald-700'}`}>
                   <span className="text-[10px]">✓</span> {selectedExercise.evidence}
                 </div>
               )}
-              <div className={`p-6 rounded-3xl mb-8 ${darkMode ? 'bg-slate-800' : selectedExercise.theme.bg}`}>
+              <div className={`p-6 rounded-2xl mb-8 ${darkMode ? 'bg-slate-800' : selectedExercise.theme.bg}`}>
                 <ul className="space-y-4">
                   {selectedExercise.content.map((step, i) => (
                     <li key={i} className={`font-medium text-lg leading-relaxed ${darkMode ? 'text-slate-200' : selectedExercise.theme.text}`}>{step}</li>
@@ -275,7 +275,7 @@ export default function Resources({ darkMode, sessionId }) {
                 </ul>
               </div>
               <button onClick={() => { if (sessionId) logPractice(sessionId, selectedExercise.title); setSelectedExercise(null); }}
-                className={`w-full py-4 rounded-xl font-bold shadow-lg transition-transform active:scale-95 ${darkMode ? 'bg-indigo-600 text-white hover:bg-indigo-500' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
+                className={`w-full py-4 rounded-xl font-medium shadow-sm transition-transform active:scale-95 ${darkMode ? 'bg-indigo-600 text-white hover:bg-indigo-500' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
                 Complete Exercise Check-in 
               </button>
             </motion.div>
@@ -288,14 +288,14 @@ export default function Resources({ darkMode, sessionId }) {
         {zenMode && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`fixed inset-0 z-[100] flex flex-col items-center justify-center ${darkMode ? 'bg-slate-950' : 'bg-white'}`}>
             <div className="absolute top-8 left-8 right-8 flex justify-between items-center">
-              <h2 className="text-3xl font-black tracking-tight flex items-center gap-3">Wellness Sanctuary <span className="text-indigo-500">Zen Mode</span></h2>
-              <button onClick={() => { if (sessionId) logPractice(sessionId, 'Immediate Relief breathing'); setZenMode(false); }} className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg flex items-center gap-2">Exit Zen <X size={20} /></button>
+              <h2 className="text-3xl font-semibold tracking-tight flex items-center gap-3">Wellness Sanctuary <span className="text-indigo-500">Zen Mode</span></h2>
+              <button onClick={() => { if (sessionId) logPractice(sessionId, 'Immediate Relief breathing'); setZenMode(false); }} className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-medium shadow-sm flex items-center gap-2">Exit Zen <X size={20} /></button>
             </div>
             <div className="relative flex items-center justify-center">
               <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.3, 0.1, 0.3] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="absolute w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl" />
-              <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="w-64 h-64 bg-gradient-to-br from-indigo-400 to-violet-500 rounded-full shadow-[0_0_60px_rgba(99,102,241,0.6)] flex items-center justify-center relative z-10"><Wind size={64} className="text-white opacity-80" /></motion.div>
+              <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="w-64 h-64 bg-indigo-300 rounded-full shadow-[0_0_60px_rgba(99,102,241,0.6)] flex items-center justify-center relative z-10"><Wind size={64} className="text-white opacity-80" /></motion.div>
             </div>
-            <motion.p key={breathText} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`mt-12 text-4xl font-black tracking-wide ${darkMode ? 'text-indigo-200' : 'text-indigo-900'}`}>{breathText}</motion.p>
+            <motion.p key={breathText} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`mt-12 text-4xl font-semibold ${darkMode ? 'text-indigo-200' : 'text-indigo-900'}`}>{breathText}</motion.p>
           </motion.div>
         )}
       </AnimatePresence>
