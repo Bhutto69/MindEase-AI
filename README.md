@@ -136,5 +136,6 @@ Open http://localhost:5173. The frontend talks to `http://localhost:8001` by def
 
 ## Author
 
-**Aamer Azeem** 
+**Aamer Azeem**
 GitHub: [@Bhutto69](https://github.com/Bhutto69)
+**Hamza Shahid**
